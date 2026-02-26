@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grade Calculator</title>
+</head>
+<body>
+    <h1>Grades ko toh, mind your own business</h1>
+
+    <h2>Written Works (WW)</h2>
+    <input id="ww_input" type="text" placeholder="e.g. 25/30 28/30 30/30">
+
+    <h2>Performance Tasks (PT)</h2>
+    <input id="pt_input" type="text" placeholder="e.g. 45/50 48/50">
+
+    <h2>Assessments (QA)</h2>
+    <input id="qa_input" type="text" placeholder="e.g. 18/20 20/20">
+
+    <br><br>
+    <button onclick="computeGrades()">Compute Grades</button>
+
+    <h2>Output</h2>
+    <pre id="output"></pre>
+
+    <script>
+    function transmute(grade) {
+        if (grade == 100) return 100;
+        else if (grade >= 98.4) return 99;
+        else if (grade >= 96.8) return 98;
+        else if (grade >= 95.2) return 97;
+        else if (grade >= 93.6) return 96;
+        else if (grade >= 92) return 95;
+        else if (grade >= 90.4) return 94;
+        else if (grade >= 88.8) return 93;
+        else if (grade >= 87.2) return 92;
+        else if (grade >= 85.6) return 91;
+        else if (grade >= 84) return 90;
+        else return "IYAK NA, BYEBYE GININTUANG SARIMANOK";
+    }
+
+    function computeGrades() {
+        const output = [];
+        const ww_input = document.getElementById("ww_input").value.split(" ");
+        const pt_input = document.getElementById("pt_input").value.split(" ");
+        const qa_input = document.getElementById("qa_input").value.split(" ");
+
+        function getScores(arr) {
+            return arr.map(s => {
+                const [score, total] = s.split("/").map(Number);
+                return (score / total) * 100;
+            });
+        }
+
+        const ww_scores = getScores(ww_input);
+        const pt_scores = getScores(pt_input);
+        const qa_scores = getScores(qa_input);
+
+        const ww_avg = ww_scores.reduce((a,b)=>a+b,0)/ww_scores.length || 0;
+        const pt_avg = pt_scores.reduce((a,b)=>a+b,0)/pt_scores.length || 0;
+        const qa_avg = qa_scores.reduce((a,b)=>a+b,0)/qa_scores.length || 0;
+
+        const initial_grade = ww_avg*0.3 + pt_avg*0.5 + qa_avg*0.2;
+
+        output.push(`WW percentage: ${ww_scores}`);
+        output.push(`PT percentage: ${pt_scores}`);
+        output.push(`QA percentage: ${qa_scores}`);
+        output.push(`\nWW Average: ${ww_avg.toFixed(2)}`);
+        output.push(`PT Average: ${pt_avg.toFixed(2)}`);
+        output.push(`QA Average: ${qa_avg.toFixed(2)}`);
+        output.push(`\nInitial Grade: ${initial_grade.toFixed(2)}`);
+        output.push(`Transmuted Grade: ${transmute(initial_grade)}`);
+
+        document.getElementById("output").textContent = output.join("\n");
+    }
+    </script>
+</body>
+</html>
